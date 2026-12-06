@@ -25,16 +25,34 @@ a{color:inherit}
 h1,h2,h3,h4{font-family:"Do Hyeon",sans-serif;font-weight:400}
 p{margin:0 0 1rem}
 
-header{text-align:center;padding:4rem 1rem 2.2rem}
+header{position:relative;text-align:center;padding:4.5rem 1rem 2.4rem;overflow:hidden;isolation:isolate}
+header::before{content:"";position:absolute;inset:0;z-index:-2;background:url(images/place/hero.webp) center 30%/cover no-repeat}
+header::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(13,15,23,.55),rgba(13,15,23,.78) 60%,var(--night))}
 .sign{display:inline-block;margin:0 0 1.2rem;padding:.15rem .9rem;border:2px solid var(--neon);color:var(--neon);font-family:"Do Hyeon",sans-serif;font-size:1rem;letter-spacing:.2em;box-shadow:0 0 12px rgba(255,79,154,.55),inset 0 0 8px rgba(255,79,154,.35)}
 h1{margin:0;font-size:clamp(2.6rem,10vw,5.4rem);line-height:1.08;color:var(--paper);text-shadow:4px 4px 0 var(--line),0 0 26px rgba(255,79,154,.45)}
 h1 img{display:block;width:min(100%,40rem);height:auto;margin:0 auto;filter:drop-shadow(0 0 22px rgba(255,79,154,.35))}
 .one{margin:1.1rem auto 0;font-size:1.15rem;color:var(--lamp)}
 .greet{margin:.9rem auto 0;max-width:32em;color:var(--dim)}
-.count{margin:1.2rem auto 0;font-family:"Do Hyeon",sans-serif;color:var(--paper);letter-spacing:.04em}
+header .one,header .greet{text-shadow:0 1px 3px #000,0 0 10px #000}
+header .greet{color:#c4c2cf}
+.stats{list-style:none;margin:1.8rem auto 0;padding:0;max-width:34rem;display:grid;grid-template-columns:repeat(4,1fr);border:3px solid var(--line);background:rgba(13,15,23,.82);box-shadow:6px 6px 0 var(--line)}
+.stats li{padding:.6rem .3rem;border-left:2px solid #2a2f44;font-family:"Do Hyeon",sans-serif;line-height:1.2}
+.stats li:first-child{border-left:0}
+.stats b{display:block;font-weight:400;font-size:2rem;color:var(--lamp)}
+.stats span{font-size:.95rem;color:var(--paper)}
 
 nav{position:sticky;top:0;z-index:5;background:var(--line);border-top:3px solid var(--paper);border-bottom:3px solid var(--paper);margin-bottom:2.4rem}
-nav ul{list-style:none;margin:0 auto;padding:0;max-width:54rem;display:flex;justify-content:center;flex-wrap:wrap}
+nav .bar{max-width:58rem;margin:0 auto;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:0 .4rem;padding:0 .5rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;flex-wrap:wrap}
+.play{display:inline-block;margin:.35rem 0;padding:.25rem .9rem;font-family:"Do Hyeon",sans-serif;font-size:1.05rem;color:var(--ink);background:var(--lamp);border:2px solid var(--paper);text-decoration:none;white-space:nowrap}
+.play:hover,.play:focus-visible{background:var(--neon)}
+@media (max-width:540px){
+  nav .bar{flex-wrap:nowrap;padding:0 .4rem 0 0}
+  nav ul{flex:1;min-width:0;flex-wrap:nowrap;justify-content:flex-start;overflow-x:auto;scrollbar-width:none}
+  nav ul::-webkit-scrollbar{display:none}
+  nav a{padding:.5rem .55rem;font-size:1rem;white-space:nowrap}
+  .play{flex-shrink:0;font-size:.95rem;padding:.2rem .6rem}
+}
 nav a{display:block;padding:.55rem .9rem;font-family:"Do Hyeon",sans-serif;font-size:1.1rem;text-decoration:none}
 nav a:hover{color:var(--neon)}
 
@@ -54,6 +72,18 @@ b.w{color:var(--lamp);font-weight:700}
 @media (max-width:540px){.words{grid-template-columns:1fr}}
 
 .faction{border-left:12px solid var(--c);padding:.2rem 0 .2rem 1rem;margin-top:2rem}
+.faction[hidden]{display:none}
+.art{display:block;width:100%;height:auto;aspect-ratio:5/1;object-fit:cover;border:3px solid var(--line);margin:.5rem 0 .7rem;background:#1a1d2b}
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .2rem}
+.filter button{font-family:"Do Hyeon",sans-serif;font-size:1rem;padding:.25rem .8rem;color:var(--paper);background:var(--panel);border:2px solid var(--line);box-shadow:3px 3px 0 var(--line);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--c,var(--lamp));color:var(--ink)}
+.places{list-style:none;margin:1.2rem 0 0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+.place{background:var(--panel);border:3px solid var(--line);box-shadow:5px 5px 0 var(--line)}
+.place img{display:block;width:100%;height:auto;aspect-ratio:5/1;object-fit:cover;border-bottom:3px solid var(--line)}
+.place div{padding:.55rem .8rem .7rem}
+.place b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.25rem;color:var(--c,var(--lamp))}
+.place span{display:block;font-size:.9rem;line-height:1.6}
+@media (max-width:640px){.places{grid-template-columns:1fr}}
 .faction h3 em{font-style:normal;color:var(--c)}
 .where{margin:.2rem 0 .3rem;color:var(--c);font-size:.9rem;font-weight:700}
 .faction>p{margin:.2rem 0 .9rem}
@@ -65,6 +95,18 @@ b.w{color:var(--lamp);font-weight:700}
 .person b{display:block;font-family:"Do Hyeon",sans-serif;font-weight:400;font-size:1.35rem;line-height:1.25}
 .person small{display:block;color:var(--c);font-weight:700;font-size:.82rem;line-height:1.5}
 .person span{display:block;font-size:.9rem;line-height:1.65;margin-top:.35rem}
+.more{display:none}
+.person.open .more{display:block}
+.open-btn{margin-top:.6rem;font-family:"Do Hyeon",sans-serif;font-size:.95rem;padding:.15rem .7rem;color:var(--paper);background:transparent;border:2px solid var(--c);cursor:pointer}
+.open-btn:hover,.open-btn:focus-visible{background:var(--c);color:var(--ink)}
+.faces{margin-top:.8rem}
+.face{position:relative;aspect-ratio:1/1;max-width:20rem;background:radial-gradient(circle at 50% 40%,#3a4160,#151826 72%);border:3px solid var(--line)}
+.face img{display:block;width:100%;height:100%;object-fit:contain}
+.face-ctl{display:flex;align-items:center;gap:.5rem;margin-top:.45rem;max-width:20rem}
+.face-ctl button{font-family:"Do Hyeon",sans-serif;font-size:1.1rem;width:2.4rem;padding:.1rem 0;color:var(--ink);background:var(--paper);border:2px solid var(--line);cursor:pointer}
+.face-ctl output{flex:1;text-align:center;font-family:"Do Hyeon",sans-serif;font-size:1.05rem;color:var(--c)}
+.person.open{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,14rem) 1fr}
+.person.open .photo{aspect-ratio:1/1;align-self:start;border-bottom:3px solid var(--line);border-right:3px solid var(--line)}
 .job{color:var(--dim)}
 .job::before{content:"들고 오는 일 · ";color:var(--lamp)}
 .say{display:block;font-style:normal;font-weight:700;font-size:.9rem;line-height:1.6;margin-top:.5rem;padding-left:.55rem;border-left:4px solid var(--c)}
@@ -73,6 +115,9 @@ b.w{color:var(--lamp);font-weight:700}
   .people{grid-template-columns:1fr}
   .person{display:grid;grid-template-columns:104px 1fr}
   .photo{aspect-ratio:auto;min-height:104px;border-bottom:0;border-right:3px solid var(--line);font-size:.8rem;text-align:center}
+  .person.open{display:block}
+  .person.open .photo{display:none}
+  .face,.face-ctl{max-width:none}
 }
 
 .ledger{background:var(--paper);color:var(--ink);border:3px solid var(--line);padding:1.2rem 1.3rem;margin:1.2rem 0}
@@ -134,16 +179,20 @@ body.gated{overflow:hidden}
   <p class="one">옛날 옛적 그 사람들, 지금 서울에 삽니다.</p>
   <p class="greet" id="greet">"오늘부로 이 사무소와 열쇠, 전임의 수첩이 귀하께 넘어갑니다."</p>
   <p class="greet" id="greet2">"개업 축하! 팥죽은 할멈이 외상이래."</p>
-  <p class="count">등장인물 20명(남 10·여 10) · 스탯 7종 · 엔딩 10종</p>
+  <ul class="stats" aria-label="숫자로 보는 작품"><li><b>20</b><span>등장인물</span></li><li><b>4</b><span>네 패</span></li><li><b>8</b><span>장소</span></li><li><b>10</b><span>엔딩</span></li></ul>
 </header>
 
 <nav aria-label="목차">
+  <div class="bar">
   <ul>
     <li><a href="#world">서울</a></li>
+    <li><a href="#places">장소</a></li>
     <li><a href="#people">네 패와 인물</a></li>
     <li><a href="#start">시작</a></li>
     <li><a href="#play">할 수 있는 일</a></li>
   </ul>
+  <a class="play" href="https://crack.wrtn.ai/detail/6b095ef68fea835468f91878" target="_blank" rel="noopener">크랙에서 플레이 ▶</a>
+  </div>
 </nav>
 
 <main>
@@ -163,67 +212,96 @@ body.gated{overflow:hidden}
   </dl>
 </section>
 
+<section class="sheet" id="places">
+  <h2>다니실 곳 <small>서울의 여덟 자리</small></h2>
+  <p>사무소에서 나서면 네 패의 터와 패 밖의 자리가 있습니다.</p>
+  <ul class="places">
+    <li class="place" style="--c:var(--lamp)"><img src="images/place/office.webp" alt="" width="1280" height="256" loading="lazy"><div><b>해결사 사무소</b><span>을지로 인쇄 골목, 간판 없는 건물의 삼 층. 석 달째 '외출 중'이던 당신의 사무소</span></div></li>
+    <li class="place" style="--c:var(--dok)"><img src="images/place/bamjang.webp" alt="" width="1280" height="256" loading="lazy"><div><b>동대문 밤장</b><span>밤에만 서는 도깨비들의 장. 백열등 아래서 내기와 외상이 오갑니다</span></div></li>
+    <li class="place" style="--c:var(--beast)"><img src="images/place/eolgul.webp" alt="" width="1280" height="256" loading="lazy"><div><b>강남 얼굴 골목</b><span>병원과 미용실과 밤 장사가 늘어선 골목. 사람 얼굴을 짓는 곳</span></div></li>
+    <li class="place" style="--c:var(--saram)"><img src="images/place/deunggiso.webp" alt="" width="1280" height="256" loading="lazy"><div><b>여의도 등기소</b><span>높은 건물 사이 사람패의 사무실. 땅과 서류와 빚이 오갑니다</span></div></li>
+    <li class="place" style="--c:var(--geon)"><img src="images/place/daeseoso.webp" alt="" width="1280" height="256" loading="lazy"><div><b>종로 대서소</b><span>낡은 행정사 사무소. 번호표를 뽑고 기다리면 이름과 장부를 다뤄 줍니다</span></div></li>
+    <li class="place" style="--c:var(--out)"><img src="images/place/inwangsan.webp" alt="" width="1280" height="256" loading="lazy"><div><b>인왕산 자락</b><span>약수터로 오르는 산길. 패 밖 이들의 어른이 삽니다</span></div></li>
+    <li class="place" style="--c:var(--out)"><img src="images/place/hangang.webp" alt="" width="1280" height="256" loading="lazy"><div><b>한강 물밑</b><span>다리 아래 물 밑의 오래된 살림. 탈을 얻지 못한 이들이 삽니다</span></div></li>
+    <li class="place" style="--c:var(--out)"><img src="images/place/station.webp" alt="" width="1280" height="256" loading="lazy"><div><b>닫힌 지하 역</b><span>오래전 문을 닫은 지하철역. 지금은 아무도 내리지 않습니다</span></div></li>
+  </ul>
+</section>
+
 <section class="sheet" id="people">
   <h2>네 패가 서울을 나눠 쥡니다 <small>등장인물 스무 명</small></h2>
   <p>한 패를 도우면 다른 패가 압니다. 소문은 하룻밤이면 서울을 돕니다. 나이는 겉보기 나이이고, 전원 수백 년을 산 성인입니다.</p>
+  <p class="note">카드의 '더 보기'를 누르면 들고 오는 일과 한마디, 표정을 넘겨 볼 수 있습니다.</p>
+  <div class="filter" role="group" aria-label="패 거르기">
+    <button type="button" aria-pressed="true" data-f="all">전체</button>
+    <button type="button" aria-pressed="false" data-f="dok" style="--c:var(--dok)">밤장</button>
+    <button type="button" aria-pressed="false" data-f="beast" style="--c:var(--beast)">얼굴 골목</button>
+    <button type="button" aria-pressed="false" data-f="saram" style="--c:var(--saram)">등기소</button>
+    <button type="button" aria-pressed="false" data-f="geon" style="--c:var(--geon)">대서소</button>
+    <button type="button" aria-pressed="false" data-f="out" style="--c:var(--out)">패 밖</button>
+  </div>
 
-  <div class="faction" style="--c:var(--dok)">
+  <div class="faction" data-f="dok" style="--c:var(--dok)">
     <h3>도깨비패 <em>'밤장'</em></h3>
     <p class="where">동대문과 청계천 · 야시장과 도매상 · 돈과 물건</p>
+    <img class="art" src="images/place/bamjang.webp" alt="" width="1280" height="256" loading="lazy">
     <p>밤에만 서는 장. 내기와 외상으로 굴러가고, 판이 계속 벌어지기만 바랍니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/bang-manseok.webp" alt="방만석" width="640" height="640" loading="lazy"></div><div class="txt"><b>방만석</b><small>「도깨비방망이」의 도깨비 두령 · 남, 35</small><span>큰 덩치에 걷어 올린 붉은 셔츠. 뚝딱이면 된다고 큰소리치며 누구에게나 내기를 겁니다. 준 것을 자꾸 잊어 갚은 빚을 또 갚습니다.</span><span class="job">도둑맞은 방망이를 찾아 달라</span><em class="say">"뚝딱이면 돼, 김 씨. …내일까지만 기다려 봐."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/mo-jirang.webp" alt="모지랑" width="640" height="640" loading="lazy"></div><div class="txt"><b>모지랑</b><small>「도깨비와 씨름」의 빗자루 도깨비 · 남, 26</small><span>삐죽한 노란 머리에 카키 작업 점퍼. 당신이 맡은 일마다 나타나 누가 먼저 끝내나 붙자고 합니다. 지면 날이 샐 때까지 버팁니다.</span><span class="job">밤새 붙고도 못 이긴 상대가 누구인지</span><em class="say">"한 판 더. 방금 건 미끄러진 거야."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/inhwa.webp" alt="인화" width="640" height="640" loading="lazy"></div><div class="txt"><b>인화</b><small>「도깨비감투」의 감투 임자 · 여, 25</small><span>짧은 머리에 청록 바람막이, 배달 헬멧. 안 보이는 데 익숙해 남의 말에 불쑥 끼어들고, 없는 줄 알고 한 말을 본인 앞에서 그대로 옮깁니다.</span><span class="job">할 말이 있는 얼굴인데 누구에게 해야 할지 모른다</span><em class="say">"아까 나 욕했지? 들었어. 괜찮아, 맞는 말이었어."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/hok-yeonggam.webp" alt="혹 영감" width="640" height="640" loading="lazy"></div><div class="txt"><b>혹 영감</b><small>「혹부리 영감」 · 남, 60대</small><span>겨자색 목도리에 갈색 카디건. 밤장 지하 노래방 주인. 도깨비를 속여 먹은 유일한 사람이고 그 뒤로 눌러앉았습니다.</span><span class="job">저 때문에 혹을 하나 더 단 이웃 영감이 서울에 왔다는 소문</span><em class="say">"한 곡 뽑고 가. 점수 내기 어때, 지는 쪽이 방값."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/patjuk-halmeom.webp" alt="팥죽 할멈" width="640" height="640" loading="lazy"></div><div class="txt"><b>팥죽 할멈</b><small>「팥죽 할멈과 호랑이」 · 여, 70대</small><span>쪽 찐 흰 머리에 꽃무늬 조끼와 앞치마. 밤장 입구의 팥죽집. 누구에게나 한 그릇 줍니다. 범태산만 문턱을 못 넘습니다.</span><span class="job">늘 제자리에 있던 지게가 하룻밤 새 없어졌다</span><em class="say">"돈은 됐어. 그릇이나 비우고 가."</em></div></li>
+      <li class="person"><div class="photo"><img src="images/bang-manseok.webp" alt="방만석" width="640" height="640" loading="lazy"></div><div class="txt"><b>방만석</b><small>「도깨비방망이」의 도깨비 두령 · 남, 35</small><span>큰 덩치에 걷어 올린 붉은 셔츠. 뚝딱이면 된다고 큰소리치며 누구에게나 내기를 겁니다. 준 것을 자꾸 잊어 갚은 빚을 또 갚습니다.</span><div class="more"><span class="job">도둑맞은 방망이를 찾아 달라</span><em class="say">"뚝딱이면 돼, 김 씨. …내일까지만 기다려 봐."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/mo-jirang.webp" alt="모지랑" width="640" height="640" loading="lazy"></div><div class="txt"><b>모지랑</b><small>「도깨비와 씨름」의 빗자루 도깨비 · 남, 26</small><span>삐죽한 노란 머리에 카키 작업 점퍼. 당신이 맡은 일마다 나타나 누가 먼저 끝내나 붙자고 합니다. 지면 날이 샐 때까지 버팁니다.</span><div class="more"><span class="job">밤새 붙고도 못 이긴 상대가 누구인지</span><em class="say">"한 판 더. 방금 건 미끄러진 거야."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/inhwa.webp" alt="인화" width="640" height="640" loading="lazy"></div><div class="txt"><b>인화</b><small>「도깨비감투」의 감투 임자 · 여, 25</small><span>짧은 머리에 청록 바람막이, 배달 헬멧. 안 보이는 데 익숙해 남의 말에 불쑥 끼어들고, 없는 줄 알고 한 말을 본인 앞에서 그대로 옮깁니다.</span><div class="more"><span class="job">할 말이 있는 얼굴인데 누구에게 해야 할지 모른다</span><em class="say">"아까 나 욕했지? 들었어. 괜찮아, 맞는 말이었어."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/hok-yeonggam.webp" alt="혹 영감" width="640" height="640" loading="lazy"></div><div class="txt"><b>혹 영감</b><small>「혹부리 영감」 · 남, 60대</small><span>겨자색 목도리에 갈색 카디건. 밤장 지하 노래방 주인. 도깨비를 속여 먹은 유일한 사람이고 그 뒤로 눌러앉았습니다.</span><div class="more"><span class="job">저 때문에 혹을 하나 더 단 이웃 영감이 서울에 왔다는 소문</span><em class="say">"한 곡 뽑고 가. 점수 내기 어때, 지는 쪽이 방값."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/patjuk-halmeom.webp" alt="팥죽 할멈" width="640" height="640" loading="lazy"></div><div class="txt"><b>팥죽 할멈</b><small>「팥죽 할멈과 호랑이」 · 여, 70대</small><span>쪽 찐 흰 머리에 꽃무늬 조끼와 앞치마. 밤장 입구의 팥죽집. 누구에게나 한 그릇 줍니다. 범태산만 문턱을 못 넘습니다.</span><div class="more"><span class="job">늘 제자리에 있던 지게가 하룻밤 새 없어졌다</span><em class="say">"돈은 됐어. 그릇이나 비우고 가."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--beast)">
+  <div class="faction" data-f="beast" style="--c:var(--beast)">
     <h3>짐승패 <em>'얼굴 골목'</em></h3>
     <p class="where">강남 · 병원, 미용실, 밤 장사 · 얼굴과 둔갑</p>
+    <img class="art" src="images/place/eolgul.webp" alt="" width="1280" height="256" loading="lazy">
     <p>사람 얼굴을 짓는 골목. 누구보다 사람 같고, 누구보다 사람이 되고 싶습니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/beom-taesan.webp" alt="범태산" width="640" height="640" loading="lazy"></div><div class="txt"><b>범태산</b><small>「해와 달이 된 오누이」의 호랑이 · 남, 36</small><span>넘긴 주황빛 머리에 검은 점퍼, 넓은 어깨. 말 대신 몸으로 막아서고 먹을 것부터 챙깁니다. 떡도 담배도 끊었습니다.</span><span class="job">하늘로 올라간 오누이에게 전할 말</span><em class="say">"밥은. …아니, 내가 먹겠다는 게 아니라."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/gu-miju.webp" alt="구미주" width="640" height="640" loading="lazy"></div><div class="txt"><b>구미주</b><small>구미호 · 여, 34</small><span>긴 머리에 흰 정장. 강남의 병원 원장. 사람을 내려다보듯 말하고, 챙겨 준 것은 진료비라고 둘러댑니다.</span><span class="job">병원에서 사라진 얼굴 한 장</span><em class="say">"앉으세요. 서 있으면 더 거슬리니까."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/myoyeon.webp" alt="묘연" width="640" height="640" loading="lazy"></div><div class="txt"><b>묘연</b><small>「별주부전」의 토끼 · 여, 27</small><span>은회색 단발에 헐렁한 야상. 놀리기 좋아하는 정보상. 가진 것은 늘 다른 데 두고 왔다고 하고, 가지러 가는 길에 약속 장소를 세 번 바꿉니다.</span><span class="job">아직도 자기를 찾는 용궁 사람을 떼어 달라</span><em class="say">"간? 집에 두고 왔지. 볕 좋은 데 널어놨어."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/kkachi.webp" alt="까치" width="640" height="640" loading="lazy"></div><div class="txt"><b>까치</b><small>「은혜 갚은 까치」 · 여, 20대</small><span>흰 브릿지를 넣은 검은 머리에 흑백 점퍼. 서울의 소문을 가장 먼저 물어 오는 소식통. 은혜도 원한도 꼭 갚습니다.</span><span class="job">제 이름으로 도는 거짓 소문의 출처</span><em class="say">"좋은 소식, 나쁜 소식. 어느 쪽부터? 참고로 둘 다 네 얘기야."</em></div></li>
+      <li class="person"><div class="photo"><img src="images/beom-taesan.webp" alt="범태산" width="640" height="640" loading="lazy"></div><div class="txt"><b>범태산</b><small>「해와 달이 된 오누이」의 호랑이 · 남, 36</small><span>넘긴 주황빛 머리에 검은 점퍼, 넓은 어깨. 말 대신 몸으로 막아서고 먹을 것부터 챙깁니다. 떡도 담배도 끊었습니다.</span><div class="more"><span class="job">하늘로 올라간 오누이에게 전할 말</span><em class="say">"밥은. …아니, 내가 먹겠다는 게 아니라."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/gu-miju.webp" alt="구미주" width="640" height="640" loading="lazy"></div><div class="txt"><b>구미주</b><small>구미호 · 여, 34</small><span>긴 머리에 흰 정장. 강남의 병원 원장. 사람을 내려다보듯 말하고, 챙겨 준 것은 진료비라고 둘러댑니다.</span><div class="more"><span class="job">병원에서 사라진 얼굴 한 장</span><em class="say">"앉으세요. 서 있으면 더 거슬리니까."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/myoyeon.webp" alt="묘연" width="640" height="640" loading="lazy"></div><div class="txt"><b>묘연</b><small>「별주부전」의 토끼 · 여, 27</small><span>은회색 단발에 헐렁한 야상. 놀리기 좋아하는 정보상. 가진 것은 늘 다른 데 두고 왔다고 하고, 가지러 가는 길에 약속 장소를 세 번 바꿉니다.</span><div class="more"><span class="job">아직도 자기를 찾는 용궁 사람을 떼어 달라</span><em class="say">"간? 집에 두고 왔지. 볕 좋은 데 널어놨어."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/kkachi.webp" alt="까치" width="640" height="640" loading="lazy"></div><div class="txt"><b>까치</b><small>「은혜 갚은 까치」 · 여, 20대</small><span>흰 브릿지를 넣은 검은 머리에 흑백 점퍼. 서울의 소문을 가장 먼저 물어 오는 소식통. 은혜도 원한도 꼭 갚습니다.</span><div class="more"><span class="job">제 이름으로 도는 거짓 소문의 출처</span><em class="say">"좋은 소식, 나쁜 소식. 어느 쪽부터? 참고로 둘 다 네 얘기야."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--saram)">
+  <div class="faction" data-f="saram" style="--c:var(--saram)">
     <h3>사람패 <em>'등기소'</em></h3>
     <p class="where">여의도와 마포 · 부동산과 대부업 · 땅과 서류</p>
+    <img class="art" src="images/place/deunggiso.webp" alt="" width="1280" height="256" loading="lazy">
     <p>옛이야기에서 걸어 나온 사람들. 제 이야기의 결말이 마음에 들지 않습니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/yeon-hoejang.webp" alt="연놀부" width="640" height="640" loading="lazy"></div><div class="txt"><b>연놀부</b><small>「흥부와 놀부」의 놀부 · 남, 38</small><span>자주색 더블 정장에 넘긴 머리, 날 선 인상. 남이 잘되는 일에는 한 군데를 어그러뜨려 놓고, 제 손으로 고쳐 주며 값을 받습니다.</span><span class="job">마지막 남은 박씨의 행방</span><em class="say">"부러진 건 고치면 돼. 고치는 값은 내가 정하고."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/ondal.webp" alt="온달" width="640" height="640" loading="lazy"></div><div class="txt"><b>온달</b><small>「바보 온달과 평강공주」 · 남, 30</small><span>큰 키에 낡은 야구 점퍼, 순한 눈매. 배운 대로만 합니다. 배운 순서를 소리 내어 읊으며 일하고, 가라는 말을 듣기 전에는 선 자리를 뜨지 않습니다.</span><span class="job">공주가 남기고 간 숙제의 마지막 줄</span><em class="say">"먼저 인사, 다음에 이름, 그다음에 용건. …맞죠?"</em></div></li>
-      <li class="person"><div class="photo"><img src="images/simcheong.webp" alt="심청" width="640" height="640" loading="lazy"></div><div class="txt"><b>심청</b><small>「심청전」 · 여, 28</small><span>낮게 묶은 긴 머리에 연분홍 롱코트. 부탁을 들으면 안 된다는 말부터 하고, 제가 다치지 않는 데까지라는 조건을 붙여 돕습니다.</span><span class="job">물밑에서 올라온 부탁</span><em class="say">"도와드릴 수는 있어요. 대신 뛰어들어 드리지는 않아요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/yeon-heungbu.webp" alt="연흥부" width="640" height="640" loading="lazy"></div><div class="txt"><b>연흥부</b><small>「흥부와 놀부」의 흥부 · 남, 30대</small><span>베이지 앞치마에 늘 웃는 얼굴. 여의도 길 건너 무료 급식소 주인. 거절을 못 하는 호인이고, 형과는 말을 안 합니다.</span><span class="job">다리를 고쳐 준 제비가 박씨가 아니라 남의 물건을 물어 왔다</span><em class="say">"되지요, 됩니다. …아, 내일까지요. 그것도 되지요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/patjwi.webp" alt="팥쥐" width="640" height="640" loading="lazy"></div><div class="txt"><b>팥쥐</b><small>「콩쥐팥쥐」 · 여, 30대</small><span>검붉은 머리를 올려 묶고 회색 정장. 연놀부의 비서실장. 모두가 미워하고 본인도 압니다. 일은 누구보다 정확합니다.</span><span class="job">콩쥐가 서울에 있는지 회장 모르게 알아봐 달라</span><em class="say">"삼 분 드릴 수 있습니다. 저를 미워하실 시간은 그 안에 포함입니다."</em></div></li>
+      <li class="person"><div class="photo"><img src="images/yeon-hoejang.webp" alt="연놀부" width="640" height="640" loading="lazy"></div><div class="txt"><b>연놀부</b><small>「흥부와 놀부」의 놀부 · 남, 38</small><span>자주색 더블 정장에 넘긴 머리, 날 선 인상. 남이 잘되는 일에는 한 군데를 어그러뜨려 놓고, 제 손으로 고쳐 주며 값을 받습니다.</span><div class="more"><span class="job">마지막 남은 박씨의 행방</span><em class="say">"부러진 건 고치면 돼. 고치는 값은 내가 정하고."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/ondal.webp" alt="온달" width="640" height="640" loading="lazy"></div><div class="txt"><b>온달</b><small>「바보 온달과 평강공주」 · 남, 30</small><span>큰 키에 낡은 야구 점퍼, 순한 눈매. 배운 대로만 합니다. 배운 순서를 소리 내어 읊으며 일하고, 가라는 말을 듣기 전에는 선 자리를 뜨지 않습니다.</span><div class="more"><span class="job">공주가 남기고 간 숙제의 마지막 줄</span><em class="say">"먼저 인사, 다음에 이름, 그다음에 용건. …맞죠?"</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/simcheong.webp" alt="심청" width="640" height="640" loading="lazy"></div><div class="txt"><b>심청</b><small>「심청전」 · 여, 28</small><span>낮게 묶은 긴 머리에 연분홍 롱코트. 부탁을 들으면 안 된다는 말부터 하고, 제가 다치지 않는 데까지라는 조건을 붙여 돕습니다.</span><div class="more"><span class="job">물밑에서 올라온 부탁</span><em class="say">"도와드릴 수는 있어요. 대신 뛰어들어 드리지는 않아요."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/yeon-heungbu.webp" alt="연흥부" width="640" height="640" loading="lazy"></div><div class="txt"><b>연흥부</b><small>「흥부와 놀부」의 흥부 · 남, 30대</small><span>베이지 앞치마에 늘 웃는 얼굴. 여의도 길 건너 무료 급식소 주인. 거절을 못 하는 호인이고, 형과는 말을 안 합니다.</span><div class="more"><span class="job">다리를 고쳐 준 제비가 박씨가 아니라 남의 물건을 물어 왔다</span><em class="say">"되지요, 됩니다. …아, 내일까지요. 그것도 되지요."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/patjwi.webp" alt="팥쥐" width="640" height="640" loading="lazy"></div><div class="txt"><b>팥쥐</b><small>「콩쥐팥쥐」 · 여, 30대</small><span>검붉은 머리를 올려 묶고 회색 정장. 연놀부의 비서실장. 모두가 미워하고 본인도 압니다. 일은 누구보다 정확합니다.</span><div class="more"><span class="job">콩쥐가 서울에 있는지 회장 모르게 알아봐 달라</span><em class="say">"삼 분 드릴 수 있습니다. 저를 미워하실 시간은 그 안에 포함입니다."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--geon)">
+  <div class="faction" data-f="geon" style="--c:var(--geon)">
     <h3>건너온 패 <em>'대서소'</em></h3>
     <p class="where">종로 · 낡은 행정사 사무소 · 이름과 장부</p>
+    <img class="art" src="images/place/daeseoso.webp" alt="" width="1280" height="256" loading="lazy">
     <p>저승과 하늘과 물에서 건너와 눌러앉은 이들. 돌아갈 길을 찾거나, 돌아가지 않아도 될 핑계를 찾습니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/cha-mumyeong.webp" alt="차무명" width="640" height="640" loading="lazy"></div><div class="txt"><b>차무명</b><small>저승사자 · 남, 34</small><span>먹색 정장에 검은 중절모, 마르고 큰 키. 사람을 성까지 붙인 이름으로만 부르고 세 번 확인합니다. 이름을 모르는 이에게는 말을 걸지 않습니다.</span><span class="job">장부와 맞지 않는 사람을 조용히 찾아 달라</span><em class="say">"성함을 여쭙겠습니다. 저요? 저는 없습니다."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/seon-uhui.webp" alt="선우희" width="640" height="640" loading="lazy"></div><div class="txt"><b>선우희</b><small>「선녀와 나무꾼」의 선녀 · 여, 32</small><span>올림머리에 하늘색 원피스, 은빛 숄. 땅의 일을 다 잠깐으로 여겨 짐을 풀지 않습니다. 사람 이름을 외우지 않고 "거기"라고 부릅니다.</span><span class="job">잃어버린 날개옷의 행방</span><em class="say">"거기, 그거 좀 줘. 이름은 됐어, 외워 봐야 곧 갈 건데."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/u-sora.webp" alt="우소라" width="640" height="640" loading="lazy"></div><div class="txt"><b>우소라</b><small>「우렁각시」 · 여, 26</small><span>단정한 단발에 크림색 니트와 앞치마. 묻기 전에 먼저 차려 놓고 제 일은 말하지 않습니다.</span><span class="job">밥을 차려 놓던 집의 주인이 사라졌다</span><em class="say">"드셨어요? 안 드셨죠. 차려 놨어요."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/janghwa.webp" alt="장화" width="640" height="640" loading="lazy"></div><div class="txt"><b>장화</b><small>「장화홍련」 · 여, 20대</small><span>반만 묶은 긴 생머리에 흰 블라우스. 대서소의 접수 창구. 억울한 사연을 끝까지 들어 주고 제 이야기는 하지 않습니다.</span><span class="job">들어 주기만 해서는 풀리지 않는 사연이 하나 있다</span><em class="say">"네, 듣고 있어요. 처음부터, 천천히요."</em></div></li>
+      <li class="person"><div class="photo"><img src="images/cha-mumyeong.webp" alt="차무명" width="640" height="640" loading="lazy"></div><div class="txt"><b>차무명</b><small>저승사자 · 남, 34</small><span>먹색 정장에 검은 중절모, 마르고 큰 키. 사람을 성까지 붙인 이름으로만 부르고 세 번 확인합니다. 이름을 모르는 이에게는 말을 걸지 않습니다.</span><div class="more"><span class="job">장부와 맞지 않는 사람을 조용히 찾아 달라</span><em class="say">"성함을 여쭙겠습니다. 저요? 저는 없습니다."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/seon-uhui.webp" alt="선우희" width="640" height="640" loading="lazy"></div><div class="txt"><b>선우희</b><small>「선녀와 나무꾼」의 선녀 · 여, 32</small><span>올림머리에 하늘색 원피스, 은빛 숄. 땅의 일을 다 잠깐으로 여겨 짐을 풀지 않습니다. 사람 이름을 외우지 않고 "거기"라고 부릅니다.</span><div class="more"><span class="job">잃어버린 날개옷의 행방</span><em class="say">"거기, 그거 좀 줘. 이름은 됐어, 외워 봐야 곧 갈 건데."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/u-sora.webp" alt="우소라" width="640" height="640" loading="lazy"></div><div class="txt"><b>우소라</b><small>「우렁각시」 · 여, 26</small><span>단정한 단발에 크림색 니트와 앞치마. 묻기 전에 먼저 차려 놓고 제 일은 말하지 않습니다.</span><div class="more"><span class="job">밥을 차려 놓던 집의 주인이 사라졌다</span><em class="say">"드셨어요? 안 드셨죠. 차려 놨어요."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/janghwa.webp" alt="장화" width="640" height="640" loading="lazy"></div><div class="txt"><b>장화</b><small>「장화홍련」 · 여, 20대</small><span>반만 묶은 긴 생머리에 흰 블라우스. 대서소의 접수 창구. 억울한 사연을 끝까지 들어 주고 제 이야기는 하지 않습니다.</span><div class="more"><span class="job">들어 주기만 해서는 풀리지 않는 사연이 하나 있다</span><em class="say">"네, 듣고 있어요. 처음부터, 천천히요."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
     </ul>
   </div>
 
-  <div class="faction" style="--c:var(--out)">
+  <div class="faction" data-f="out" style="--c:var(--out)">
     <h3>패 밖</h3>
     <p class="where">인왕산과 북한산 자락 · 한강 물밑 · 닫힌 지하 역</p>
+    <img class="art" src="images/place/inwangsan.webp" alt="" width="1280" height="256" loading="lazy">
     <p>탈을 얻지 못한 이들이 삽니다.</p>
     <ul class="people">
-      <li class="person"><div class="photo"><img src="images/byeoljubu.webp" alt="별주부" width="640" height="640" loading="lazy"></div><div class="txt"><b>별주부</b><small>「별주부전」의 자라 · 남, 50대</small><span>둥근 안경에 낡은 녹색 양복. 옛 용궁의 마지막 벼슬아치. 기울어 가는 물밑 살림을 혼자 붙들고, 아직도 묘연의 간을 받으러 다닙니다.</span><span class="job">묘연에게 전할 말이 있는데 약속 장소가 세 번 바뀌었다</span><em class="say">"송구합니다만 잠시만 내주십시오. 삼백 년 기다린 일입니다."</em></div></li>
-      <li class="person"><div class="photo"><img src="images/sansinryeong.webp" alt="산신령" width="640" height="640" loading="lazy"></div><div class="txt"><b>산신령</b><small>「금도끼 은도끼」 · 남, 나이 모름</small><span>흰 수염에 등산 모자와 조끼. 인왕산 약수터의 노인, 패 밖 이들의 어른. 무엇이든 "이것이 네 것이냐"부터 묻습니다.</span><span class="job">약수터에 누가 두고 간 물건이 쌓인다</span><em class="say">"이 걱정이 네 것이냐, 남의 것이냐. 남의 것이면 내려놓고 물이나 들게."</em></div></li>
+      <li class="person"><div class="photo"><img src="images/byeoljubu.webp" alt="별주부" width="640" height="640" loading="lazy"></div><div class="txt"><b>별주부</b><small>「별주부전」의 자라 · 남, 50대</small><span>둥근 안경에 낡은 녹색 양복. 옛 용궁의 마지막 벼슬아치. 기울어 가는 물밑 살림을 혼자 붙들고, 아직도 묘연의 간을 받으러 다닙니다.</span><div class="more"><span class="job">묘연에게 전할 말이 있는데 약속 장소가 세 번 바뀌었다</span><em class="say">"송구합니다만 잠시만 내주십시오. 삼백 년 기다린 일입니다."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
+      <li class="person"><div class="photo"><img src="images/sansinryeong.webp" alt="산신령" width="640" height="640" loading="lazy"></div><div class="txt"><b>산신령</b><small>「금도끼 은도끼」 · 남, 나이 모름</small><span>흰 수염에 등산 모자와 조끼. 인왕산 약수터의 노인, 패 밖 이들의 어른. 무엇이든 "이것이 네 것이냐"부터 묻습니다.</span><div class="more"><span class="job">약수터에 누가 두고 간 물건이 쌓인다</span><em class="say">"이 걱정이 네 것이냐, 남의 것이냐. 남의 것이면 내려놓고 물이나 들게."</em><div class="faces"></div></div><button class="open-btn" type="button" aria-expanded="false">더 보기</button></div></li>
     </ul>
   </div>
 
@@ -231,7 +309,7 @@ body.gated{overflow:hidden}
 </section>
 
 <section class="sheet" id="start">
-  <h2>사무소를 넘겨받는 날</h2>
+  <h2>사무소를 넘겨받는 날 <small>시작 설정</small></h2>
   <p>을지로 삼 층 사무소를 넘겨받는 날, 계 장부의 빈칸을 채우면 그게 당신입니다.</p>
   <div class="ledger">
     <h3>계 장부 · 해결사 등재</h3>
@@ -254,7 +332,7 @@ body.gated{overflow:hidden}
     <li>옛이야기 하나의 요즘 판인 의뢰를 풀고 삯을 받습니다.</li>
     <li>네 패 가운데 한 곳의 식구가 되거나, 넷 사이에서 줄을 탑니다.</li>
     <li>탈이 깨지는 일의 진상을 쫓습니다.</li>
-    <li>스탯 일곱(삯, 기운, 패 신용 넷, 들킴)이 선택에 따라 움직입니다. 일을 덮지 못하면 '들킴'이 오릅니다.</li>
+    <li>상태창의 수치 일곱(삯, 기운, 패 신용 넷, 들킴)이 선택에 따라 움직이고 엔딩을 가릅니다. 일을 덮지 못하면 '들킴'이 오릅니다.</li>
     <li>엔딩 열 가지. 조건은 직접 찾아 주세요.</li>
   </ul>
 </section>
@@ -288,5 +366,37 @@ body.gated{overflow:hidden}
 })();
 </script>
 
+<script>
+(function(){
+  var FACES={"bang-manseok":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","sulky","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"mo-jirang":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","sulky","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"inhwa":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","sulky","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"gu-miju":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","sulky","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"beom-taesan":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"myoyeon":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","sulky","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"yeon-hoejang":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"ondal":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"simcheong":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"cha-mumyeong":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"seon-uhui":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","sulky","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"u-sora":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"hok-yeonggam":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"patjuk-halmeom":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"kkachi":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"byeoljubu":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"yeon-heungbu":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"patjwi":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"janghwa":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"],"sansinryeong":["neutral","smile","laugh","tender","shy","flustered","puzzled","sleepy","jealous","wary","scorn","angry","sad","cry","afraid","pain"]};
+  var KO={neutral:'무표정',smile:'미소',laugh:'웃음',tender:'다정',shy:'부끄럼',flustered:'당황',puzzled:'의문',sleepy:'졸림',sulky:'삐짐',jealous:'질투',wary:'경계',scorn:'경멸',angry:'분노',sad:'슬픔',cry:'울음',afraid:'두려움',pain:'고통'};
+  var btns=document.querySelectorAll('.filter button'),groups=document.querySelectorAll('.faction');
+  for(var i=0;i<btns.length;i++){btns[i].addEventListener('click',function(){
+    var f=this.getAttribute('data-f');
+    for(var j=0;j<btns.length;j++){btns[j].setAttribute('aria-pressed',btns[j]===this?'true':'false');}
+    for(var k=0;k<groups.length;k++){groups[k].hidden=!(f==='all'||groups[k].getAttribute('data-f')===f);}
+  });}
+  function build(card,slug,name){
+    var list=FACES[slug]||[],box=card.querySelector('.faces');if(!list.length||box.firstChild)return;
+    var n=0,fig=document.createElement('div'),img=new Image(),ctl=document.createElement('div');
+    fig.className='face';img.alt=name+' 표정';img.decoding='async';img.width=480;img.height=480;fig.appendChild(img);
+    ctl.className='face-ctl';
+    var prev=document.createElement('button'),next=document.createElement('button'),out=document.createElement('output');
+    prev.type=next.type='button';prev.textContent='◀';next.textContent='▶';prev.setAttribute('aria-label','앞 표정');next.setAttribute('aria-label','다음 표정');
+    out.setAttribute('aria-live','polite');
+    function show(){var e=list[n];img.src='images/face/'+slug+'/'+e+'.webp';out.textContent=KO[e]+' ('+(n+1)+'/'+list.length+')';
+      var pre=new Image();pre.src='images/face/'+slug+'/'+list[(n+1)%list.length]+'.webp';}
+    prev.addEventListener('click',function(){n=(n+list.length-1)%list.length;show();});
+    next.addEventListener('click',function(){n=(n+1)%list.length;show();});
+    ctl.appendChild(prev);ctl.appendChild(out);ctl.appendChild(next);box.appendChild(fig);box.appendChild(ctl);show();
+  }
+  var opens=document.querySelectorAll('.open-btn');
+  for(var q=0;q<opens.length;q++){opens[q].addEventListener('click',function(){
+    var card=this.closest('.person'),on=!card.classList.contains('open');
+    card.classList.toggle('open',on);this.setAttribute('aria-expanded',on?'true':'false');this.textContent=on?'접기':'더 보기';
+    if(on){var ph=card.querySelector('.photo img'),slug=ph.getAttribute('src').replace(/^images\/|\.webp$/g,'');build(card,slug,ph.alt);}
+  });}
+})();
+</script>
 </body>
 </html>
