@@ -135,6 +135,29 @@ b.w{color:var(--lamp);font-weight:700}
 .todo li:first-child{border-top:0}
 .todo li::before{content:"";position:absolute;left:.1rem;top:1.15rem;width:.7rem;height:.7rem;background:var(--neon);border:2px solid var(--line)}
 
+.sub{margin:2rem 0 .6rem;color:var(--lamp)}
+.life{list-style:none;margin:0;padding:0}
+.life li{padding:.5rem 0 .5rem 1.3rem;position:relative;border-top:1px dashed #3a4057}
+.life li:first-child{border-top:0}
+.life li::before{content:"";position:absolute;left:.1rem;top:1.12rem;width:.55rem;height:.55rem;background:var(--lamp);border:2px solid var(--line)}
+.life b{color:var(--lamp)}
+.fac{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1rem 0}
+.fac>div{border-left:8px solid var(--c);background:var(--panel);border-top:2px solid var(--line);border-right:2px solid var(--line);border-bottom:2px solid var(--line);padding:.75rem 1rem}
+.fac h4,.stat h4{margin:0;font-size:1.25rem;color:var(--c,var(--paper))}
+.fac p{margin:.35rem 0 0;font-size:.95rem;line-height:1.7}
+.fac dl,.stat dl{margin:.4rem 0 0;display:grid;grid-template-columns:max-content 1fr;column-gap:.6rem;row-gap:.25rem;font-size:.93rem;line-height:1.65}
+.fac dt,.stat dt{font-weight:700;color:var(--dim)}
+.fac dd,.stat dd{margin:0}
+.stats7{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem;margin:1.2rem 0}
+.stat{background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--c,var(--lamp));padding:.8rem 1rem}
+.stat.wide{grid-column:1/-1}
+.stat .what{margin:.3rem 0 .4rem;font-size:.97rem}
+.first{background:var(--paper);color:var(--ink);border:3px solid var(--line);padding:1rem 1.2rem;margin:1rem 0}
+.first h3{margin-bottom:.3rem}
+.first p{margin:.3rem 0 0;font-size:.97rem}
+.cap{margin:1rem 0 0;font-weight:700;font-size:.93rem}
+.statline{display:block;margin:.35rem 0 0;padding:.5rem .75rem;background:#0d0f17;color:var(--paper);border:2px solid var(--neon);font-family:"Noto Serif KR",serif;font-size:.86rem;line-height:1.6;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+@media (max-width:640px){.fac,.stats7{grid-template-columns:1fr}.fac dl,.stat dl{grid-template-columns:1fr;row-gap:0}.fac dd,.stat dd{margin-bottom:.35rem}}
 .enter{text-align:center}
 .stamp{display:inline-block;margin-top:.6rem;padding:.7rem 1.6rem;font-family:"Do Hyeon",sans-serif;font-size:1.3rem;color:var(--dim);background:var(--panel);border:3px solid var(--dim);text-decoration:none}
 .stamp.open{color:var(--ink);background:var(--lamp);border-color:var(--line);box-shadow:4px 4px 0 var(--line)}
@@ -189,6 +212,7 @@ body.gated{overflow:hidden}
     <li><a href="#places">장소</a></li>
     <li><a href="#people">네 패와 인물</a></li>
     <li><a href="#start">시작</a></li>
+    <li><a href="#numbers">숫자</a></li>
     <li><a href="#play">할 수 있는 일</a></li>
   </ul>
   <a class="play" href="https://crack.wrtn.ai/detail/6b095ef68fea835468f91878" target="_blank" rel="noopener">크랙에서 플레이 ▶</a>
@@ -210,6 +234,32 @@ body.gated{overflow:hidden}
     <div><dt>계</dt><dd>네 패가 달마다 모이는 모임</dd></div>
     <div><dt>패 밖</dt><dd>탈을 얻지 못해 산과 물밑과 지하에 사는 이들</dd></div>
   </dl>
+
+  <h3 class="sub">어쩌다 이렇게 되었나</h3>
+  <p>옛이야기 속 이들은 제 이야기가 사람들 입에 오르는 동안 늙지도 죽지도 않습니다. 놀부도 심청도 그래서 아직 살아 있습니다. 다만 요즘은 이야기가 예전만큼 불리지 않아 힘도 예전 같지 않습니다.</p>
+  <p>예전에는 산과 마을에 섞여 살았습니다. 그런데 맹수 사냥이 벌어지던 시절과 전쟁, 개발이 지나갈 때마다 들킨 이들이 사라졌습니다. 정말 있다는 것이 알려지면 사냥감이 되거나 실험 대상이 됩니다. 그래서 묵은이들은 사람 틈에 숨기로 했습니다.</p>
+  <p>사람으로 살려면 탈이 있어야 하고, 탈은 네 패가 한 조각씩 대야 만들어집니다. 네 패가 달마다 계로 모이는 것은 서로가 좋아서가 아니라 서로가 없으면 탈을 못 만들기 때문입니다. 사람 모습을 타고난 이(여우, 몇몇 도깨비)는 스스로 둔갑합니다. 둔갑도 탈도 안 되는 이들은 산과 물밑과 지하로 물러나 패 밖에서 삽니다.</p>
+
+  <h3 class="sub">서울에서 사는 법</h3>
+  <ul class="life">
+    <li><b>돈.</b> 서울의 돈을 그대로 씁니다. 묵은이의 살림은 대개 사람 장사에 기대 있습니다. 밤장에서는 내기와 외상이 돈만큼 돌고, 탈 한 장을 만드는 값도 밤장이 댑니다.</li>
+    <li><b>일.</b> 도깨비는 야시장과 도매상에서, 짐승패는 병원과 미용실과 밤 장사로, 사람패는 부동산과 대부업으로, 건너온 패는 낡은 행정사 사무소에서 일합니다. 배달, 짐 나르기, 노래방, 팥죽집, 무료 급식소처럼 작은 가게를 꾸리는 이도 많습니다.</li>
+    <li><b>하루.</b> 밤장은 밤에만 섭니다. 대서소는 번호표를 뽑고 기다리는 곳이라 낮에 붐빕니다. 한 이름으로 스무 해쯤 살면 늙지 않는 것이 눈에 띄어, 탈을 갈 때가 된 이들은 이사와 개명 준비로 바쁩니다. 관청과 경찰서와 병원과 은행은 서류와 신분 확인이 무서워 될 수 있으면 가지 않습니다.</li>
+    <li><b>줄어드는 숨을 곳.</b> 재개발이 골목을 지우고, 카메라가 늘고, 신분은 전산으로 확인합니다. 빈 이름도 숨을 곳도 해마다 줄어듭니다.</li>
+  </ul>
+
+  <h3 class="sub">네 패가 쥔 것과 바라는 것</h3>
+  <div class="fac">
+    <div style="--c:var(--dok)"><h4>도깨비패 '밤장'</h4><dl><dt>쥔 것</dt><dd>돈과 물건</dd><dt>바라는 것</dt><dd>판이 계속 벌어지는 것</dd><dt>요즘</dt><dd>불 꺼진 자리가 늘고, 두령의 방망이가 없어졌습니다.</dd></dl></div>
+    <div style="--c:var(--beast)"><h4>짐승패 '얼굴 골목'</h4><dl><dt>쥔 것</dt><dd>얼굴과 둔갑</dd><dt>바라는 것</dt><dd>진짜 사람이 되는 것</dd><dt>요즘</dt><dd>병원에서 얼굴 한 장이 사라진 일을 쉬쉬합니다.</dd></dl></div>
+    <div style="--c:var(--saram)"><h4>사람패 '등기소'</h4><dl><dt>쥔 것</dt><dd>땅과 서류</dd><dt>바라는 것</dt><dd>제 이야기의 결말을 다시 쓰는 것</dd><dt>요즘</dt><dd>회장은 마지막 박씨를 찾느라 사람들을 닦달합니다.</dd></dl></div>
+    <div style="--c:var(--geon)"><h4>건너온 패 '대서소'</h4><dl><dt>쥔 것</dt><dd>이름과 장부</dd><dt>바라는 것</dt><dd>돌아갈 길, 또는 돌아가지 않아도 될 핑계</dd><dt>요즘</dt><dd>창구 앞 번호표는 늘 밀려 있습니다.</dd></dl></div>
+  </div>
+  <p>탈 한 장에 넷이 다 필요해 서로를 미워하면서도 갈라서지 못합니다. 요즘 탈이 깨진 채 발견되는 묵은이가 나오면서 네 패는 서로를 의심합니다. 한 패의 일을 도우면 하룻밤 새 다른 패가 압니다. 패 밖의 이들은 네 패가 나눠 쥔 탈을 얻지 못한 채 산과 물밑과 지하에서 저희끼리 삽니다.</p>
+
+  <h3 class="sub">당신의 자리</h3>
+  <p>당신은 계가 둔 단 한 명의 해결사입니다. 어느 패에도 들지 않았고, 네 패가 함께 삯을 줍니다. 묵은이가 넘지 못하는 문턱(관청, 경찰, 병원, 계약서)을 대신 넘고, 서로 믿지 못하는 패 사이에서 일을 맡습니다. 전임 해결사는 석 달 전 사라졌고, 사무소에는 여러 쪽이 뜯긴 수첩이 남아 있습니다.</p>
+  <p>사람으로 시작하면 옛이야기 속 인물들이 정말 산다는 것을 막 알게 된 사람이고, 묵은이로 시작하면 어느 패에도 들지 않은 떠돌이입니다. 누구의 일을 받을지, 어느 패의 식구가 될지, 넷 사이에서 줄을 탈지는 당신이 정합니다.</p>
 </section>
 
 <section class="sheet" id="places">
@@ -310,13 +360,15 @@ body.gated{overflow:hidden}
 
 <section class="sheet" id="start">
   <h2>사무소를 넘겨받는 날 <small>시작 설정</small></h2>
-  <p>을지로 삼 층 사무소를 넘겨받는 날, 계 장부의 빈칸을 채우면 그게 당신입니다.</p>
+  <p>을지로 인쇄 골목 삼 층, 1일째 저녁 6시 40분. 종로 대서소장 차무명이 장부를 펴 들고 기다리고, 감투를 벗으며 불쑥 나타난 밤장 배달꾼 인화가 팥죽을 들고 옵니다(할멈의 외상입니다).</p>
+  <p>계 장부의 빈칸을 한 번에 채우면 그게 당신입니다. 빈칸은 되묻지 않고 '미정'으로 둡니다. 다 채우면 차무명이 사무소 열쇠와 얇은 선금 봉투(삼십만 원)를 건넵니다. 전임의 수첩은 여러 쪽이 뜯겨 있고, 남은 쪽에는 맡았던 일의 이름과 짧은 메모 몇 줄이 있습니다. 그다음에는 누군가 볼일을 들고 먼저 찾아옵니다. 장부에 만나고 싶은 인물을 적어도 됩니다.</p>
   <div class="ledger">
     <h3>계 장부 · 해결사 등재</h3>
     <dl>
-      <dt>성명 / 나이 / 성별</dt><dd>성인만 오릅니다</dd>
+      <dt>성명 / 나이 / 성별</dt><dd>대화 프로필의 이름으로. 성인만 오릅니다</dd>
       <dt>사람 / 묵은이</dt><dd>묵은이라면 어느 이야기의 누구</dd>
-      <dt>잘하는 일</dt><dd>예: 사람 찾기, 떼인 돈 받기</dd>
+      <dt>재주</dt><dd>예: 사람 찾기, 떼인 돈 받기</dd>
+      <dt>지닌 물건</dt><dd>예: 낡은 수첩, 손전등</dd>
       <dt>이 일을 맡은 까닭</dt><dd>예: 월세가 석 달 밀렸다</dd>
     </dl>
   </div>
@@ -326,13 +378,46 @@ body.gated{overflow:hidden}
   </div>
 </section>
 
+<section class="sheet" id="numbers">
+  <h2>상태창의 숫자 일곱 <small>삯 · 기운 · 네 패의 신용 · 들킴</small></h2>
+  <p>응답마다 끝에 붙는 상태창의 '[스탯]' 줄에 숫자 일곱 개가 적힙니다. 가진 돈, 몸의 여력, 네 패가 당신을 믿는 정도, 그리고 묵은이가 사람들에게 들킨 정도입니다. 숫자는 이 줄에서만 셉니다. 걷기, 이동, 대화, 말뿐인 약속으로는 바뀌지 않고, 숫자를 고쳐 달라고 해도 그대로입니다. 바뀐 숫자 옆에는 까닭이 짧게 붙습니다.</p>
+
+  <div class="first">
+    <h3>처음 숫자</h3>
+    <p>사무소를 넘겨받을 때는 삯 0, 기운 100, 네 패 모두 0, 들킴 10입니다. 장부를 다 채우면 차무명이 건네는 선금 봉투로 삯이 30이 됩니다.</p>
+    <p class="cap">장부를 채운 직후의 줄</p>
+    <code class="statline">[스탯]: 삯 30(+30 선금)｜기운 100｜밤장 0｜골목 0｜등기소 0｜대서소 0｜들킴 10</code>
+    <p class="cap">밤장의 의뢰를 하나 끝낸 날 (보기)</p>
+    <code class="statline">[스탯]: 삯 70(+40 의뢰 삯)｜기운 78｜밤장 8(+8 의뢰)｜골목 0｜등기소 0｜대서소 0｜들킴 7(-3 조용히 끝냄)</code>
+  </div>
+
+  <div class="stats7">
+    <div class="stat" style="--c:var(--lamp)"><h4>삯</h4><p class="what">해결사가 가진 돈입니다. 만 원이 1입니다.</p>
+      <dl><dt>오를 때</dt><dd>계의 선금, 의뢰 삯(작은 일은 수십, 큰 일은 수백), 사례와 거래.</dd><dt>내릴 때</dt><dd>끼니·커피·차비는 1씩, 정보값, 입막음 값.</dd><dt>반응</dt><dd>바닥나면 팥죽 할멈이 말없이 한 그릇을 내고 건물 주인이 월세를 물으러 올라옵니다. 넉넉하면 정보상이 먼저 연락하고 밤장 상인들이 외상을 받아 줍니다. 아주 많으면 등기소에서 투자 얘기가 오고, 계가 돈의 출처를 묻습니다.</dd></dl></div>
+    <div class="stat" style="--c:#7fc27a"><h4>기운</h4><p class="what">몸과 마음의 여력입니다. 0에서 100까지입니다.</p>
+      <dl><dt>내릴 때</dt><dd>밤샘, 굶주림, 다침. 크게 다치거나 묵은이의 기세에 눌리면 한 번에 크게 깎입니다.</dd><dt>오를 때</dt><dd>끼니, 간식·차·약, 앉아서 한숨 돌리기, 잘 곳에서 하룻밤(밖에서 새우면 조금만), 구미주의 치료. 먹고 자고 치료받으면 꼭 오릅니다.</dd><dt>반응</dt><dd>떨어지면 얼굴에 티가 나서 아는 이들은 밥부터 먹으라 하고, 상대는 그 틈을 약점으로 봅니다. 바닥 가까이면 뛰거나 버티는 일이 거의 안 되고, 누가 부축하지 않으면 주저앉습니다.</dd></dl></div>
+    <div class="stat wide" style="--c:var(--neon)"><h4>들킴</h4><p class="what">묵은이가 정말 있다는 것이 사람들에게 새어 나간 정도입니다. 0에서 100까지이고 10에서 시작합니다. 서울 전체의 시계입니다.</p>
+      <dl><dt>오를 때</dt><dd>산 사람 눈앞에서 이상한 일이 드러나 덮지 못할 때, 사진이나 영상이 퍼질 때, 내버려 둔 일에서 탈이 깨진 채 발견될 때.</dd><dt>내릴 때</dt><dd>현장을 덮거나 의뢰를 조용히 끝낼 때, 입막음 값을 치르거나 소문을 덮을 때, 아무 일 없이 하루가 지날 때(조금).</dd><dt>반응</dt><dd>낮으면 묵은이들은 평소대로 장사하고 출근합니다. 오르면 괴담이 돌고 묵은이들이 밤 외출을 줄이며 계가 경위를 묻습니다. 더 오르면 기자와 구경꾼이 골목을 기웃거리고, 가게들이 문을 닫고 패끼리 서로를 탓합니다. 아주 높으면 누군가 증거를 쥐었고 묵은이들이 짐을 쌉니다.</dd></dl></div>
+  </div>
+
+  <h3 class="sub">네 패의 신용</h3>
+  <p>밤장, 골목, 등기소, 대서소가 당신을 따로따로 기억합니다. -100에서 100까지이고 0에서 시작합니다. 그 패의 의뢰를 끝내거나 그 패 사람과 한 약속을 지킨 때만 오르고, 그 패의 판이 걸린 큰일이면 많이 오릅니다. 만나기, 칭찬, 정보만 나누기, 의뢰를 맡기만 한 것으로는 오르지 않습니다. 약속을 어기거나 그 패의 일을 다른 패에 흘린 것이 알려지면 깎입니다. 한 패를 도우면 다른 패가 압니다.</p>
+  <div class="stats7">
+    <div class="stat" style="--c:var(--dok)"><h4>밤장</h4><dl><dt>낮으면</dt><dd>밤장의 불이 당신 앞에서만 꺼지고 상인들이 물건을 감춥니다.</dd><dt>오르면</dt><dd>외상이 되고 뒷골목 창고 문이 열리며, 밤장의 일거리가 먼저 들어옵니다.</dd><dt>아주 높으면</dt><dd>밤장의 한 자리를 내줍니다.</dd></dl></div>
+    <div class="stat" style="--c:var(--beast)"><h4>골목</h4><dl><dt>낮으면</dt><dd>병원도 가게도 예약이 찼다고만 합니다.</dd><dt>오르면</dt><dd>뒷문으로 드나들고, 병원에서 치료를 받을 수 있으며 정보값이 깎입니다.</dd><dt>아주 높으면</dt><dd>골목이 당신 앞에서 본모습을 감추지 않습니다.</dd></dl></div>
+    <div class="stat" style="--c:var(--saram)"><h4>등기소</h4><dl><dt>낮으면</dt><dd>로비에서 막히고, 사무소 월세가 오르고, 서류 한 장 떼기가 어려워집니다.</dd><dt>오르면</dt><dd>회장실 문이 열리고 등기소의 차를 쓰며, 서류가 하루 만에 나옵니다.</dd><dt>아주 높으면</dt><dd>금고 안쪽의 문서를 봅니다.</dd></dl></div>
+    <div class="stat" style="--c:var(--geon)"><h4>대서소</h4><dl><dt>낮으면</dt><dd>번호표가 나오지 않고, 서류가 미비하다는 말만 돌아옵니다.</dd><dt>오르면</dt><dd>창구 안쪽으로 들어가 뒤편 부엌의 밥상에 자리가 생기고, 옛 서류를 열람합니다.</dd><dt>아주 높으면</dt><dd>장부를 직접 넘겨 봅니다.</dd></dl></div>
+  </div>
+  <p class="note">엔딩 열 가지도 이 줄을 봅니다. 조건은 적지 않습니다.</p>
+</section>
+
 <section class="sheet" id="play">
   <h2>할 수 있는 일</h2>
   <ul class="todo">
     <li>옛이야기 하나의 요즘 판인 의뢰를 풀고 삯을 받습니다.</li>
     <li>네 패 가운데 한 곳의 식구가 되거나, 넷 사이에서 줄을 탑니다.</li>
     <li>탈이 깨지는 일의 진상을 쫓습니다.</li>
-    <li>상태창의 수치 일곱(삯, 기운, 패 신용 넷, 들킴)이 선택에 따라 움직이고 엔딩을 가릅니다. 일을 덮지 못하면 '들킴'이 오릅니다.</li>
+    <li>상태창의 숫자 일곱(삯, 기운, 패 신용 넷, 들킴)이 선택에 따라 움직이고 엔딩을 가릅니다. 일을 덮지 못하면 '들킴'이 오릅니다. <a href="#numbers">숫자 설명 보기</a></li>
     <li>엔딩 열 가지. 조건은 직접 찾아 주세요.</li>
   </ul>
 </section>
