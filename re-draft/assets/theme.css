@@ -1,0 +1,61 @@
+/* 〈오래오래 살았습니다만 RE〉 사이트의 작품 꼴(제작가이드 8-5 '작품마다의 꼴', 2026-12-09 오후 오래오래 RE 챗).
+   공통 틀(crack-site.css) 다음에 부른다. 자리·차례는 건드리지 않고 겉만 바꾼다.
+   방향(총괄 제안): 옛이야기 인물들이 사는 지금 서울의 느와르. 먹색 바탕에 한지 결, 밤거리 네온 분홍, 절 머리 앞 붉은 낙관,
+   꼬리표는 명조, 이용 안내의 장부·단계는 흥신소 의뢰서 종이 꼴. 대비는 모두 4.5:1 이상(잰 값은 설계문서 변경 이력). 움직이는 장식 없음.
+   원본은 크랙 저장소 도구/orae_re_theme.css, orae_re_site.py 가 assets/theme.css 로 복사한다. */
+:root{
+  --bg:#131116; --panel:#1c1920; --panel2:#26212a; --line:rgba(236,227,208,.14);
+  --text:#ece3d0; --muted:#ab9f95; --accent:#ff6aa8; --accent-ink:#1a0f14; --accent2:#b5302a;
+  --font-head:"Song Myung","Nanum Myeongjo",serif;
+  --font-label:"Nanum Myeongjo",serif; --label-case:uppercase; --label-track:.18em;
+  --radius:4px; --btn-radius:3px; --chip-radius:3px;
+  --frame:1px solid rgba(236,227,208,.18);
+  --paper:#ece2cc; --paper-ink:#211c22; --paper-dim:#5b5147; --seal:#b5302a;
+  /* 한지 결(잔 섬유 무늬) + 위쪽에 번지는 네온 분홍 */
+  --bg-art:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='h'><feTurbulence type='fractalNoise' baseFrequency='.75 .18' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .93  0 0 0 0 .89  0 0 0 0 .8  0 0 0 .07 0'/></filter><rect width='100%' height='100%' filter='url(%23h)'/></svg>"),
+           radial-gradient(ellipse 70% 40% at 85% -5%,rgba(255,106,168,.12),transparent 70%);
+}
+
+/* 절 머리: 붓글씨 제목, 앞에 '오래' 붉은 낙관 */
+.sec-head h2{font-family:"Nanum Brush Script","Song Myung",serif;font-size:clamp(2.3rem,4.4vw,3.3rem);line-height:1.1}
+.sec-head h2::before{content:"오래";display:inline-grid;place-items:center;writing-mode:vertical-rl;width:1.55em;height:1.55em;margin-right:.32em;vertical-align:.35em;
+  font-family:"Song Myung",serif;font-size:.36em;line-height:1;letter-spacing:0;color:#f6ecd8;background:var(--seal);border-radius:4px;transform:rotate(-5deg);
+  box-shadow:inset 0 0 0 2px rgba(246,236,216,.35)}
+.sec-head h2 .dot{color:var(--accent);text-shadow:0 0 12px rgba(255,106,168,.55)}
+.sec-head .idx{color:var(--muted)}
+
+/* 첫 화면: 네온 간판 같은 한 줄, 플레이 단추에 멎은 네온 빛 */
+.hero .one{text-shadow:0 0 18px rgba(255,106,168,.25)}
+.play:not([aria-disabled=true]){box-shadow:0 0 0 1px rgba(255,106,168,.5),0 0 18px rgba(255,106,168,.35)}
+.strip b{color:var(--accent);text-shadow:0 0 14px rgba(255,106,168,.35)}
+
+/* 상자와 카드: 먹지 판에 위쪽 가는 분홍 줄, 꼬리표는 명조 */
+.box{border-top:2px solid rgba(255,106,168,.55)}
+.box.fac{border-top-color:var(--fc)}
+.pcard .tag,.pm .path{font-family:var(--font-label)}
+.pcard .ph{border:var(--frame)}
+.pcard:hover .ph,.pcard:focus-visible .ph{box-shadow:0 0 0 1px var(--accent),0 0 16px rgba(255,106,168,.3)}
+.pm .chips span{font-family:var(--font-label)}
+
+/* 이용 안내: 흥신소 의뢰서 — 번호는 '의뢰 제 ○○ 호', 장부와 단계는 한지 종이에 먹 글씨, 붉은 접수 도장 */
+.manual>header .n{color:var(--accent)}
+.manual>header .n::before{content:"의뢰 제 "}
+.manual>header .n::after{content:" 호"}
+.manual>header h3{font-family:var(--font-head);font-weight:400;font-size:1.55rem}
+.form{position:relative;background:var(--paper);color:var(--paper-ink);border:none;border-radius:2px;padding:1.1rem 1.2rem 1.2rem;
+  box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.form dt,.form dd{border-bottom:1px solid rgba(33,28,34,.14);padding-bottom:.3rem}   /* 의뢰서 칸마다 밑줄(줄 무늬는 좁은 폭에서 글자를 가로질러 뺌) */
+.form h4{color:var(--paper-ink);border-bottom:2px solid var(--paper-ink);padding-bottom:.35rem;margin-bottom:.7rem;padding-right:4.2rem}
+.form dt{color:var(--paper-dim)}
+.form dd{color:var(--paper-ink)}
+.form::after{content:"접수";position:absolute;top:.7rem;right:.9rem;display:grid;place-items:center;width:3.1rem;height:3.1rem;border:2px solid var(--seal);border-radius:50%;
+  color:var(--seal);font-family:"Song Myung",serif;font-size:.95rem;transform:rotate(-12deg);opacity:.9}
+.steps li::before{border-radius:2px;border-color:var(--accent);font-family:var(--font-label)}
+.role-card pre{background:var(--paper);color:var(--paper-ink);border-radius:2px}
+.callout{border-left-color:var(--seal)}
+.ladder li{border-radius:3px}
+@media (max-width:560px){
+  .sec-head h2::before{width:1.5em;height:1.5em}
+  .form h4{padding-right:3.6rem}
+  .form::after{width:2.6rem;height:2.6rem;font-size:.8rem}
+}
